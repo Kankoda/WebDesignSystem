@@ -1,14 +1,14 @@
 (function () {
   document.addEventListener("DOMContentLoaded", function () {
     const tagButtons = document.querySelectorAll(".blog .side-menu .tag[data-tag]");
-    const searchInput = document.querySelector(".blog-search");
+    const searchInput = document.querySelector(".blog-header .search-box");
     const posts = Array.from(document.querySelectorAll(".blog-post"));
     const paginationEl = document.querySelector(".pagination");
     if (!posts.length) return;
 
     const pagination = window.Pagination({
       items: posts,
-      perPage: (paginationEl && Number(paginationEl.dataset.perPage)) || 20,
+      perPage: 20,
       paginationEl: paginationEl,
       containerEl: document.querySelector(".blog-header"),
       onPageChange: applyFilters
