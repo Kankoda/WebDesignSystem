@@ -79,19 +79,20 @@
   // the buttons read better below the image than squeezed between it and the
   // text, and `--split-stack-gap` spaces all three evenly.
 
-  // Small uppercase label above the heading.
-  .eyebrow {
-    margin: 0;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--glass-blue-text);
+  // Small uppercase label above the heading, without a product list header.
+  > div:not(.split-actions) > .eyebrow {
+    @extend %eyebrow;
   }
 
   // Pull the heading up tight under its eyebrow.
-  .eyebrow + h2 {
+  > div:not(.split-actions) > .eyebrow + h2 {
     margin-top: calc(var(--hero-content-gap, 1.75rem) * -0.6);
+  }
+
+  // A product list header (`show-icon` in the include) is centered when
+  // stacked, like the rest of the content.
+  .product-list-header {
+    justify-content: center;
   }
 
   // Stacked state: centered media. `flex: none` keeps the image from being
@@ -308,9 +309,14 @@
 
       // Start the copy a little below the top of the image beside it, rather
       // than flush with it.
-      > .eyebrow:first-child {
+      > .eyebrow:first-child,
+      > .product-list-header:first-child {
         margin-top: var(--split-eyebrow-offset, 1.25rem);
       }
+    }
+
+    .product-list-header {
+      justify-content: start;
     }
 
     .split-actions {

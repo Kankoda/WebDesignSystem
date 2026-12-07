@@ -11,19 +11,26 @@
                  with `split-image-show`. Can also be set on the item. Defaults to 60.
   - image-bounce-on-appear: Optional, `true` to bounce the image out of the slit
                  and back once when the item appears. Can also be set on the item.
+  - show-icon:   Optional, `true` to show the item's `icon` before the eyebrow and
+                 title, as tall as they are. Can also be set on the item.
 {% endcomment %}
 {% assign _item = include.item %}
 {% assign _show = include.split-image-show | default: _item.split-image-show %}
 {% assign _show_ratio = include.split-image-show-ratio | default: _item.split-image-show-ratio %}
 {% assign _bounce_on_appear = include.image-bounce-on-appear | default: _item.image-bounce-on-appear %}
+{% assign _show_icon = include.show-icon | default: _item.show-icon %}
 {% assign _image = _item.split-image | default: _item.image | default: _item.icon %}
 <div class="split-container slide-in">
   <div>
+    {% assign item_title = _item.title | default: _item.name %}
+    {% if _show_icon and _item.icon %}
+    {% include kankoda/components/product-list-header icon=_item.icon eyebrow=_item.eyebrow title=item_title %}
+    {% else %}
     {% if _item.eyebrow %}
     <p class="eyebrow">{{ _item.eyebrow }}</p>
     {% endif %}
-    {% assign item_title = _item.title | default: _item.name %}
     <h2 id="{{ item_title | slugify }}">{{ item_title }}</h2>
+    {% endif %}
     <p>{{ _item.text }}</p>
   </div>
   {% if _show %}

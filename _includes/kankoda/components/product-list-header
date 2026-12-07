@@ -1,0 +1,23 @@
+{% comment %}
+  A product list header: an optional icon before an optional eyebrow and a
+  title. The icon is as tall as the eyebrow and title together, with a 1:1
+  aspect ratio. Use `product-hero-header` in heros instead.
+
+  Parameters:
+  - title:   The title to show.
+  - eyebrow: Optional small uppercase label above the title.
+  - icon:    Optional icon URL, shown before the eyebrow and title.
+  - heading: Optional heading level for the title, e.g. `h1`. Defaults to `h2`.
+  - id:      Optional id for the title. Defaults to the slugified title.
+{% endcomment %}
+{% assign _heading = include.heading | default: "h2" %}
+{% assign _id = include.id | default: include.title | slugify %}
+<div class="product-list-header">
+  {% if include.icon %}
+  <img src="{{ include.icon }}" class="product-list-header-icon app-icon" alt="" />
+  {% endif %}
+  {% if include.eyebrow %}
+  <p class="eyebrow">{{ include.eyebrow }}</p>
+  {% endif %}
+  <{{ _heading }} id="{{ _id }}">{{ include.title }}</{{ _heading }}>
+</div>

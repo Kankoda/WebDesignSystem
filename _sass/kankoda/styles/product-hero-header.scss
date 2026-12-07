@@ -1,0 +1,39 @@
+// A product hero header (`kankoda/components/product-hero-header`): an
+// optional icon above an optional eyebrow and a title, all centered. Use
+// `.product-list-header` in lists instead.
+.product-hero-header {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+
+  > .product-hero-header-icon {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    // More than the hero gap, since the icon is the heaviest element and its
+    // shadow takes up some of the space, which would make the small eyebrow
+    // seem to cling to it rather than to the title.
+    margin-bottom: calc(var(--hero-content-gap, 2rem) * 1.5);
+
+    @media (max-width: 700px) {
+      width: 120px;
+    }
+  }
+
+  // A larger eyebrow than in lists, to go with the larger title. A single
+  // line, so it doesn't need the global line height, which adds space below
+  // it that would push it away from the title.
+  > .eyebrow {
+    @extend %eyebrow;
+    font-size: clamp(0.85rem, 1.6vw, 1.1rem);
+    line-height: 1.2;
+  }
+
+  // No margin under the eyebrow, since the large title font already has a
+  // lot of space above its letters, so the eyebrow and title read as one
+  // block.
+  > h1 {
+    margin: 0;
+  }
+}

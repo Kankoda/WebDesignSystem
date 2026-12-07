@@ -1,0 +1,52 @@
+// A product list header (`kankoda/components/product-list-header`): an
+// optional icon before an optional eyebrow and a title. The icon is as tall as
+// the eyebrow and title together, with a 1:1 aspect ratio. The eyebrow and
+// title are left-aligned beside it. Use `.product-hero-header` in heros.
+//
+// The icon doesn't add to the height of the rows (`height: 0`), but fills
+// them once they're sized (`min-height: 100%`), and its aspect ratio then
+// gives it its width. The grid then re-sizes the icon column to fit it.
+.product-list-header {
+  display: grid;
+  justify-content: start;
+  justify-self: stretch;
+  align-content: start;
+  column-gap: var(--product-list-header-icon-gap, 1.25rem);
+  text-align: left;
+
+  // The icon spans the eyebrow and title rows. Without an eyebrow, the
+  // second row is empty, and since there's no row gap it takes no space.
+  > .product-list-header-icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: auto;
+    max-width: none;
+    height: 0;
+    min-height: 100%;
+    aspect-ratio: 1;
+  }
+
+  // Beside the icon, if there is one.
+  > .product-list-header-icon ~ * {
+    grid-column: 2;
+  }
+
+  > .eyebrow {
+    @extend %eyebrow;
+  }
+
+  // The empty space before the first letter grows with the font size, so the
+  // large title looks indented compared to the small eyebrow above it. Pull it
+  // back so their letters line up.
+  > h1,
+  > h2,
+  > h3 {
+    margin: 0;
+    margin-inline-start: -0.05em;
+  }
+
+  // Tight under the eyebrow, so the eyebrow and title read as one block.
+  > .eyebrow + * {
+    margin-top: calc(var(--hero-content-gap, 1.75rem) * 0.25);
+  }
+}

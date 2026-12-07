@@ -1,0 +1,10 @@
+// Small uppercase label above a heading. Extended by the components and
+// layouts that show one, e.g. product headers and split items.
+%eyebrow {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--glass-blue-text);
+}
