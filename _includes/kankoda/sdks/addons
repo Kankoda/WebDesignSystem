@@ -1,27 +1,44 @@
 {% assign sdk = include.sdk %}
 
-{{ sdk.name }} offers various license add-ons. See the pricing table for tier eligibility.
+{{ sdk.name }} offers various license add-ons, that let you adapt your license to your organization's needs. They are useful for organizations and apps where licensing, billing, and support must work in a specific way.
+
+Add-ons can be tailored to each organization. See the [feature comparison table]({{ sdk.url }}#feature-table) for what each license includes, or [contact us]({{ site.urls.email }}) to discuss which add-ons or adjustments you need.
+
 
 ## Additional Products
 
-Business licenses can include additional apps & products in a single license, at a significant discount.
+You can include additional apps and products in a single license, at a significant discount. This is a good option if your organization has several apps or products that use the SDK, since you can manage all with a single license.
+
 
 ## Custom Billing
 
-Business licenses can customize the billing and invoicing methods, the billing cadence, etc.
+You can customize the billing and invoicing methods, the billing cadence, etc. to fit your organization's existing purchasing process, for instance if you need to pay by invoice, or pay annually instead of with a subscription.
+
 
 ## Custom Terms & SLA
 
-Business licenses can customize the license terms and SLA to fit your organization’s specific needs.
+You can customize the license terms and support level agreement (SLA) to fit your organization's specific needs. This can be needed to meet business or legal requirements, or your organization's procurement policies.
+
+A custom SLA lets you define the level of support that you need, for instance with a number of included support tickets, or recurring support activities. See the [terms]({{ sdk.url }}/terms) and [support]({{ sdk.url }}/support) pages for more information.
+
 
 ## Expiration Grace Period
 
-Business licenses can customize the license expiration to provide flexibility when it’s time to renew.
+You can customize the license expiration to provide flexibility when it's time to renew. A grace period lets an app keep using the license for a time after it expires, to give you and your users time to renew without disruption.
+
 
 ## License File
 
-Business licenses include a license file that is validated on-device, without the need for network requests.
+You can get a license file that is validated on-device, without the need for network requests. This means that the license can be validated even when the device is offline, and that your app doesn't depend on a license server.
+
+Since the license file is shipped as part of your app, you will get a new file when it's time to renew your license. A flexible expiration grace period (see above) lets you ship a new version of your app without disruption.
+
+
+## On-Demand Builds
+
+You can request on-demand builds for other supported platforms than those that are included in the standard distribution, if your app needs to run on more platforms.
+
 
 ## Software Escrow
 
-Business+ licenses include software escrow, which lets you access the SDK source code in case anything happens to the SDK or Kankoda.
+You can get software escrow, which gives you access to the SDK source code if anything happens to the SDK or to Kankoda. This provides critical business protection, since you can keep maintaining and using the SDK.
