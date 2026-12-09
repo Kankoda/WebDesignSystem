@@ -3,9 +3,15 @@
 // Add `.carousel` to any `.grid` to make it always behave as a horizontal
 // scroll carousel, keeping card widths and enabling horizontal scrolling.
 //
-// Add `.carousel.mobile` to any `.grid` to let it keep card widths and
-// switch to a horizontal scroll carousel only when its container gets too
-// narrow (container-query-based activation).
+// Add `.carousel` to a grid with a column count (`.col2` to `.col6`) to give
+// each card the width it has in that grid at the wrapper's full width. On a
+// wide window the cards fill the row like a plain grid; as the window narrows
+// they keep that width and the row scrolls. `.mobile` changes nothing for these
+// (kept so existing markup works).
+//
+// A `.carousel` without a column count keeps 17rem cards, and `.carousel.mobile`
+// without one switches to a carousel only when its container gets too narrow
+// (container-query-based activation).
 
 @supports (container-type: inline-size) {
   @mixin carousel-active {
@@ -71,7 +77,27 @@
     }
   }
 
-  // Container-query-based activation for `.mobile` carousels
+  // Column carousels: the card width of an N-column grid at the wrapper's full
+  // content width (its max-width: the gutters are padding outside it), kept as
+  // the window narrows. The vertical pull cancels the carousel's vertical padding (it
+  // gives the shadows and the hover scale room), so a wide window shows the cards
+  // exactly where a plain grid would put them.
+  .wrapper {
+    --carousel-full-width: var(--wrapper-width);
+
+    &.wide { --carousel-full-width: var(--wrapper-width-wide); }
+    &.narrow { --carousel-full-width: var(--wrapper-width-narrow); }
+  }
+
+  @for $columns from 2 through 6 {
+    .wrapper .grid.carousel.col#{$columns} {
+      @include carousel-active;
+      --carousel-item-width: calc((var(--carousel-full-width) - #{$columns - 1} * var(--grid-gap)) / #{$columns});
+      --carousel-vertical-pull: var(--carousel-vertical-space);
+    }
+  }
+
+  // Container-query-based activation for `.mobile` carousels outside a wrapper
   @container carousel (max-width: 90rem) {
     .grid.carousel.mobile.col5 {
       @include carousel-active;
