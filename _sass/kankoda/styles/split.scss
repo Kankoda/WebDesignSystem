@@ -100,7 +100,8 @@
   // natural aspect ratio. The width pair caps it on wide screens while still
   // letting it scale down to fit narrow ones.
   > img,
-  > .split-media {
+  > .split-media,
+  > .split-icon {
     flex: none;
     width: 100%;
     max-width: 400px;
@@ -328,7 +329,8 @@
     // Image on the right (default): spans both rows, centred against them, and
     // capped so it never outgrows its column.
     > img,
-    > .split-media {
+    > .split-media,
+    > .split-icon {
       grid-column: 2;
       grid-row: 1 / span 2;
       align-self: center;
@@ -347,7 +349,8 @@
       }
 
       > img,
-      > .split-media {
+      > .split-media,
+      > .split-icon {
         grid-column: 1;
         justify-self: start;
       }
@@ -372,7 +375,8 @@
       }
 
       > img,
-      > .split-media {
+      > .split-media,
+      > .split-icon {
         grid-column: 1;
         justify-self: start;
       }
@@ -388,7 +392,8 @@
       }
 
       > img,
-      > .split-media {
+      > .split-media,
+      > .split-icon {
         grid-column: 2;
         justify-self: end;
       }
@@ -424,5 +429,32 @@
 
   50% {
     translate: var(--split-out-translate);
+  }
+}
+
+// An icon as the media (an icon name instead of an image path in the include):
+// drawn large and centred in a square glass panel, smaller than a picture
+// would be, since it only marks the item.
+.split-container > .split-icon {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin: 0;
+  max-width: 12rem;
+  border-radius: var(--radius-glass-panel);
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: var(--shadow-default);
+  font-size: 5rem;
+
+  iconify-icon {
+    display: block;
+    width: 1em;
+    height: 1em;
+  }
+
+  @media (min-width: 801px) {
+    max-width: 14rem;
+    font-size: 6rem;
   }
 }
