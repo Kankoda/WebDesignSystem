@@ -11,7 +11,11 @@ div.glass {
   border: 1px solid var(--border-glass);
   box-shadow: var(--shadow-default);
   -webkit-backdrop-filter: blur(8px); // For Safari support
-  transition: box-shadow var(--duration-link) ease;
+  // Transform is listed too: this rule is more specific than `.scale` (scale.scss), so a glass panel that also
+  // scales on hover would otherwise jump instead of growing.
+  transition:
+    transform var(--duration-link) ease,
+    box-shadow var(--duration-link) ease;
 }
 
 img.glass {
