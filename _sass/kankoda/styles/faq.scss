@@ -63,3 +63,9 @@ details[open] .faq-item-title::after {
   > p:first-child { margin-top: 0; }
   > p:last-child  { margin-bottom: 0; }
 }
+
+// An answer uses its box's full width, also in a showcase section, whose
+// paragraphs are otherwise capped for reading (showcase.scss).
+.faq-list .faq-item-body p {
+  max-width: none;
+}
