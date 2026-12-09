@@ -23,19 +23,21 @@
     {%- comment -%}
       `header.pages` are always links in the header. `header.menu-pages` are optional: on desktop they
       are shown in a hamburger menu (only if any are defined), on mobile they are listed in the
-      mobile menu after the pages, with a separator.
+      mobile menu after the pages, with a separator. `header.cta` is an optional button
+      (`title` and `url`), shown in the header bar on desktop and mobile alike.
     {%- endcomment -%}
     {%- assign menu_pages = site.header.menu-pages -%}
+    {%- assign header_pages = site.header.pages -%}
 
     <nav>
-      {%- for path in site.header.pages -%}
+      {%- for path in header_pages -%}
         {%- assign current-page = site.pages | where: "path", path | first -%}
         {%- if current-page.title -%}
           <a href="{{ current-page.url | relative_url }}">{{ current-page.title | escape }}</a>
         {%- endif -%}
       {%- endfor -%}
       {%- if menu_pages.size > 0 -%}
-        <span class="nav-separator" role="separator"></span>
+        {%- if header_pages.size > 0 -%}<span class="nav-separator" role="separator"></span>{%- endif -%}
         {%- for path in menu_pages -%}
           {%- assign menu-page = site.pages | where: "path", path | first -%}
           {%- if menu-page.title -%}
@@ -44,6 +46,10 @@
         {%- endfor -%}
       {%- endif -%}
     </nav>
+
+    {%- if site.header.cta.title and site.header.cta.url -%}
+      <a class="cta header-cta" href="{{ site.header.cta.url }}">{{ site.header.cta.title | escape }}</a>
+    {%- endif -%}
 
     {%- if menu_pages.size > 0 -%}
       <div class="menu-pages">

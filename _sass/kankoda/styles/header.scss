@@ -145,6 +145,29 @@ header[role="banner"] {
     @include hamburger-icon;
   }
 
+  // The optional header button (`header.cta`): a small CTA after the links. On mobile it
+  // stays in the bar, just left of the menu toggle.
+  .header-cta {
+    margin-left: 1.5rem;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+
+    @media (max-width: 700px) {
+      order: 1;
+      margin-left: auto;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.85rem;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .wrapper:has(.header-cta) .menu-toggle {
+      order: 2;
+      margin-left: 0.5rem;
+    }
+  }
+
   // Menu pages: on desktop they sit in a hamburger dropdown after the links,
   // and only when the config defines `header.menu-pages`. On mobile the
   // hamburger is hidden and they are listed in the mobile menu after a separator.
