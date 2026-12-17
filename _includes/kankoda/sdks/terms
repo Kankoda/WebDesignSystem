@@ -3,7 +3,7 @@
 {% assign show-title = include.show-title | default: 1 %}
 {% assign kankoda-url = include.company-url | default: "https://kankoda.com" %}
 {% assign privacy-url = include.privacy-url | default: "/privacy" %}
-{% assign custom-email = site.urls.email | append: "?subject=" | append: product-escaped | append: "%20-%20Custom%20Plan" %}
+{% assign custom-email = site.urls.email | append: "?subject=" | append: product-escaped | append: "%20-%20Business%20Plan" %}
 
 
 These are the Standard Terms & Conditions for the [{{product}} SDK]({{include.url}}) ("the Software"), which is owned and licensed by [Kankoda Sweden AB]({{kankoda-url}}) (“the Licensor").
