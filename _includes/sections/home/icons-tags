@@ -15,6 +15,16 @@
     {% endfor %}
   </div>
 
+  <h3>Badge</h3>
+  <div class="icon-group">
+    {% include kankoda/components/badge type="apple" size="small" label="Apple" %}
+    {% include kankoda/components/badge type="android" size="small" label="Android" %}
+    {% include kankoda/components/badge type="apple" label="Apple" %}
+    {% include kankoda/components/badge type="android" label="Android" %}
+    {% include kankoda/components/badge type="apple" size="large" label="Apple" %}
+    {% include kankoda/components/badge type="android" size="large" label="Android" %}
+  </div>
+
   <h3>Tag</h3>
   <div>
     <span class="tag">Default</span>

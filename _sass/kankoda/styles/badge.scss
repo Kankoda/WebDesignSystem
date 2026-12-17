@@ -1,0 +1,25 @@
+// Badges
+
+img.badge {
+  --badge-size: 2.5rem;
+
+  display: inline-block;
+  flex: none;
+  width: var(--badge-size);
+  height: var(--badge-size);
+  border-radius: 50% !important;
+  box-shadow: var(--shadow-default);
+  vertical-align: middle;
+
+  &.badge-small {
+    --badge-size: 1.5rem;
+  }
+
+  &.badge-medium {
+    --badge-size: 2.5rem;
+  }
+
+  &.badge-large {
+    --badge-size: 4rem;
+  }
+}

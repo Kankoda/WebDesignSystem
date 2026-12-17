@@ -1,0 +1,12 @@
+{% comment %}
+  Renders a circular badge from /assets/kankoda/badges/{type}.svg.
+  Params: type (apple, android), size (small, medium, large), label, class.
+  Note: an omitted `size` resolves to the param count in Liquid, so match it explicitly.
+{% endcomment %}
+{% assign badge_size = "medium" %}
+{% if include.size == "small" or include.size == "large" %}{% assign badge_size = include.size %}{% endif %}
+<img
+  class="badge {{ include.type }} badge-{{ badge_size }}{% if include.class %} {{ include.class }}{% endif %}"
+  src="/assets/kankoda/badges/{{ include.type }}.svg"
+  {% if include.label %}alt="{{ include.label }}"{% else %}alt="" aria-hidden="true"{% endif %}
+/>
