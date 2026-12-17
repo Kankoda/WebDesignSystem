@@ -15,14 +15,22 @@
     {% endfor %}
   </div>
 
-  <h3>Badge</h3>
+  <h3>Icon Badge Sizes</h3>
   <div class="icon-group">
-    {% include kankoda/components/badge type="apple" size="small" label="Apple" %}
-    {% include kankoda/components/badge type="android" size="small" label="Android" %}
-    {% include kankoda/components/badge type="apple" label="Apple" %}
-    {% include kankoda/components/badge type="android" label="Android" %}
-    {% include kankoda/components/badge type="apple" size="large" label="Apple" %}
-    {% include kankoda/components/badge type="android" size="large" label="Android" %}
+    {% assign usp = site.data.usps | first %}
+    {% include kankoda/components/icon-badge name=usp.icon size="small" %}
+    {% include kankoda/components/icon-badge name=usp.icon size="medium" %}
+    {% include kankoda/components/icon-badge name=usp.icon size="large" %}
+  </div>
+
+  <h3>Platform Badge</h3>
+  <div class="icon-group">
+    {% include kankoda/components/platform-badge type="apple" size="small" label="Apple" %}
+    {% include kankoda/components/platform-badge type="android" size="small" label="Android" %}
+    {% include kankoda/components/platform-badge type="apple" label="Apple" %}
+    {% include kankoda/components/platform-badge type="android" label="Android" %}
+    {% include kankoda/components/platform-badge type="apple" size="large" label="Apple" %}
+    {% include kankoda/components/platform-badge type="android" size="large" label="Android" %}
   </div>
 
   <h3>Tag</h3>

@@ -1,3 +1,9 @@
+// Shared badge sizes, used by `.icon-badge` and `.platform-badge`.
+
+.badge-small { --badge-size: 1.5rem; }
+.badge-medium { --badge-size: 2.5rem; }
+.badge-large { --badge-size: 4rem; }
+
 .icon-badge {
   --badge-icon-size: 2.25rem;
   --badge-padding: 0.5rem;
@@ -14,6 +20,16 @@
   overflow: hidden;
   font-size: 1.8em;
   padding: 0.1em !important;
+
+  // Sized badges use the shared diameter and scale the icon with it.
+  &.badge-small,
+  &.badge-medium,
+  &.badge-large {
+    box-sizing: border-box;
+    width: var(--badge-size);
+    height: var(--badge-size);
+    font-size: calc(var(--badge-size) * 0.55);
+  }
 }
 
 p + .icon-group {

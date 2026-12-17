@@ -1,0 +1,14 @@
+// Platform Badges
+//
+// The size classes (`badge-small`, `badge-medium`, `badge-large`) are shared
+// with `.icon-badge` and defined in icons.scss.
+
+img.platform-badge {
+  display: inline-block;
+  flex: none;
+  width: var(--badge-size, 2.5rem);
+  height: var(--badge-size, 2.5rem);
+  border-radius: 50% !important;
+  box-shadow: var(--shadow-default);
+  vertical-align: middle;
+}

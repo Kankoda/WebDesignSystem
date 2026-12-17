@@ -1,4 +1,11 @@
-<div class="glass icon-badge{% if include.color %} {{ include.color }}{% endif %}{% if include.class %} {{ include.class }}{% endif %}">
+{% comment %}
+  Params: name, label, color, class, icon_class, width, height, size (small, medium, large).
+  Without a size, the badge keeps its default size. The sizes match the platform badge.
+  Note: an omitted `size` resolves to the param count in Liquid, so match it explicitly.
+{% endcomment %}
+{% assign badge_size = "" %}
+{% if include.size == "small" or include.size == "medium" or include.size == "large" %}{% assign badge_size = include.size %}{% endif %}
+<div class="glass icon-badge{% if badge_size != "" %} badge-{{ badge_size }}{% endif %}{% if include.color %} {{ include.color }}{% endif %}{% if include.class %} {{ include.class }}{% endif %}">
   {% include kankoda/components/icon
     name=include.name
     class=include.icon_class
