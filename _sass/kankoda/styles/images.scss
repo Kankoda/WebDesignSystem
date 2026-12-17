@@ -52,3 +52,11 @@ img.device {
   max-width: 450px;
   height: auto;
 }
+
+// The same cap for a cropped device mockup (`.split-media`, see split.scss),
+// centred like the image it replaces.
+figure.device {
+  width: 100%;
+  max-width: 450px;
+  margin-inline: auto;
+}
