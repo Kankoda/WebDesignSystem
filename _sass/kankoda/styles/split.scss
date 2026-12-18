@@ -64,6 +64,18 @@
     }
   }
 
+  // The platform badges (`show-platforms` in the include), in a row under the
+  // text. The text keeps its paragraph margin when it's no longer last, so
+  // drop it, and pull the badges up to sit closer to the text than the
+  // content gap, so that they read as a part of it.
+  > div:not(.split-actions) > p:has(+ .platform-badges) {
+    margin-bottom: 0;
+  }
+
+  > div:not(.split-actions) > .platform-badges {
+    margin-top: calc(var(--hero-content-gap, 1.75rem) * -0.4);
+  }
+
   // The call-to-action buttons. A flex row so they sit side by side and wrap
   // onto a second line when there isn't room for both.
   .split-actions {
@@ -105,6 +117,30 @@
     width: 100%;
     max-width: 400px;
     height: auto;
+  }
+
+  // Icon when stacked (`icon-when-stacked` in the include): the item's icon is
+  // both the image and the icon in the title, and only one of them is shown.
+  // Side-by-side, the image is shown, and the title has no icon. Stacked, the
+  // title has the icon, and the image is hidden, like an app item's header.
+  &.icon-when-stacked {
+    @media (max-width: 800px) {
+      > img,
+      > .split-media,
+      > .split-icon {
+        display: none;
+      }
+    }
+
+    @media (min-width: 801px) {
+      .product-list-header-icon {
+        display: none;
+      }
+
+      .product-list-header-icon ~ * {
+        grid-column: 1;
+      }
+    }
   }
 
   // Side-by-side: two columns — copy and buttons stacked in one, the image in

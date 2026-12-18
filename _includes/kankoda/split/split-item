@@ -13,7 +13,13 @@
                  and back once when the item appears. Can also be set on the item.
   - show-icon:   Optional, `true` to show the item's `icon` before the eyebrow and
                  title, as tall as they are. Can also be set on the item.
+  - icon-when-stacked: Optional, `true` to move the item's `icon` from the image
+                 to the title when the split is stacked on narrow screens, like
+                 with `show-icon`. Use it when the image is the icon itself, which
+                 is too large when stacked. Can also be set on the item.
   - eyebrow:     Optional eyebrow, instead of the item's own (e.g. a step number).
+  - show-platforms: Optional, `true` to show a badge for each of the item's
+                 `platforms` (`ios`, `android`) under the text.
 
   The image can be an icon name instead of a path (no "/", e.g. `ph:storefront-light`,
   see https://icon-sets.iconify.design): it is then drawn large in a glass panel.
@@ -23,10 +29,12 @@
 {% assign _show_ratio = include.split-image-show-ratio | default: _item.split-image-show-ratio %}
 {% assign _bounce_on_appear = include.image-bounce-on-appear | default: _item.image-bounce-on-appear %}
 {% assign _show_icon = include.show-icon | default: _item.show-icon %}
+{% assign _icon_when_stacked = include.icon-when-stacked | default: _item.icon-when-stacked %}
+{% if _icon_when_stacked and _item.icon %}{% assign _show_icon = true %}{% endif %}
 {% assign _image = _item.split-image | default: _item.image | default: _item.icon %}
 {% assign _eyebrow = include.eyebrow | default: _item.eyebrow %}
 {% unless _image contains "/" %}{% assign _image_icon = _image %}{% endunless %}
-<div class="split-container slide-in">
+<div class="split-container slide-in{% if _icon_when_stacked and _item.icon %} icon-when-stacked{% endif %}">
   <div>
     {% assign item_title = _item.title | default: _item.name %}
     {% if _show_icon and _item.icon %}
@@ -38,6 +46,9 @@
     <h2 id="{{ item_title | slugify }}">{{ item_title }}</h2>
     {% endif %}
     <p>{{ _item.text }}</p>
+    {% if include.show-platforms and _item.platforms %}
+    {% include kankoda/components/platform-badges platforms=_item.platforms size="medium" %}
+    {% endif %}
   </div>
   {% if _image_icon %}
   <figure class="split-icon glass" aria-hidden="true">{% include kankoda/components/icon name=_image_icon %}</figure>

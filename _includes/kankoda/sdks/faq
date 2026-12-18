@@ -1,0 +1,71 @@
+{% comment %}
+  A list of frequently asked questions that apply to all SDKs, on licensing,
+  billing, support, etc. The answers summarize the shared `terms`, `addons`,
+  `support` and `privacy` includes, so update them together.
+
+  Parameters:
+  - sdk: The SDK to show the questions for, from `site.data.sdks`.
+{% endcomment %}
+{% assign sdk = include.sdk %}
+<div class="faq-list">
+  <details class="faq-item">
+    <summary class="faq-item-title">Can I try {{ sdk.name }} before I buy?</summary>
+    <div class="faq-item-body">
+      <p>Yes. Standard license subscriptions include a free trial, with unlimited access to the non-consumption based features of the tier that you pick. The trial converts to a paid plan if you don't cancel it before the trial period ends.</p>
+    </div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-item-title">How do I purchase a license?</summary>
+    <div class="faq-item-body">
+      <p>Standard licenses are purchased as a subscription{% if sdk.url_gumroad %} on <a href="{{ sdk.url_gumroad }}">Gumroad</a>{% endif %}, and can be used right away with the license key that you get when you sign up. Business licenses can be paid by invoice, or in any other way that fits your purchasing process. <a href="{{ site.urls.email }}">Contact us</a> to set one up.</p>
+    </div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-item-title">What is the difference between a standard and a business license?</summary>
+    <div class="faq-item-body">
+      <p>The standard license is for indies, startups and small businesses. Companies with $10M+ annual revenue, or apps with $1M+ annual revenue, need a business license. A business license can also be tailored with <a href="{{ sdk.url }}/addons">add-ons</a>, like custom terms, an on-device license file and software escrow.</p>
+    </div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-item-title">How are licenses validated?</summary>
+    <div class="faq-item-body">
+      <p>Standard licenses are validated over a network request to a license server. The validation handles connectivity loss, but needs regular connectivity. Business licenses are delivered as encrypted files that are validated on-device, without network access.</p>
+    </div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-item-title">What happens when my license expires?</summary>
+    <div class="faq-item-body">
+      <p>A standard license expires when the subscription ends, which stops {{ sdk.name }} from being used until the license is renewed. Business licenses include a grace period that lets your app keep using the license for a time after it expires, so that you can renew without disruption.</p>
+    </div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-item-title">Can I use one license for several apps?</summary>
+    <div class="faq-item-body">
+      <p>A license covers the products that it was issued for. You can include additional apps and products in a single license at a significant discount, which lets you manage them all with one license. See the <a href="{{ sdk.url }}/addons">add-ons</a> for more information.</p>
+    </div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-item-title">Can I use one license for several platforms?</summary>
+    <div class="faq-item-body">
+      <p>A license covers all supported platforms for the same product. If your product uses a different Apple bundle ID and Android application ID, you can <a href="{{ site.urls.email }}">reach out</a> and we'll adjust it for you.</p>
+    </div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-item-title">Is the source code available?</summary>
+    <div class="faq-item-body">
+      <p>No, {{ sdk.name }} is closed-source.{% if sdk.url_github %} Releases, documentation and the issue tracker are available on <a href="{{ sdk.url_github }}">GitHub</a>.{% endif %} Business license customers can get software escrow, which gives access to the source code if anything happens to the SDK or to Kankoda.</p>
+    </div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-item-title">Does {{ sdk.name }} collect any user data?</summary>
+    <div class="faq-item-body">
+      <p>{{ sdk.name }} doesn't collect any personal data. It may collect anonymous usage statistics and crash reports, to improve its functionality and reliability. Business license customers can opt out of this. See the <a href="{{ sdk.url }}/privacy">privacy policy</a> for more information.</p>
+    </div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-item-title">What kind of support do I get?</summary>
+    <div class="faq-item-body">
+      <p>All customers can use {% if sdk.url_github %}<a href="{{ sdk.url_github }}/issues">GitHub Issues</a>{% else %}GitHub Issues{% endif %} to report bugs, request features and discuss the SDK. E-mail, prioritized and dedicated support depend on your <a href="{{ sdk.url }}#feature-table">license tier</a>. See the <a href="{{ sdk.url }}/support">support page</a> for more information.</p>
+    </div>
+  </details>
+</div>

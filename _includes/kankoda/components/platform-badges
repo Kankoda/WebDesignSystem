@@ -1,0 +1,22 @@
+{% comment %}
+  Renders a row of platform badges for a list of platforms, with an optional
+  label above it.
+  Params: platforms (a list of `ios` and `android`), size (small, medium, large),
+  label (e.g. "Available on").
+{% endcomment %}
+{% assign _badges_size = "medium" %}
+{% if include.size == "small" or include.size == "large" %}{% assign _badges_size = include.size %}{% endif %}
+<div class="platform-badges">
+  {% if include.label %}
+  <p class="platform-badges-label">{{ include.label }}</p>
+  {% endif %}
+  <div class="platform-badges-row">
+    {% for platform in include.platforms %}
+    {% if platform == "ios" %}
+    {% include kankoda/components/platform-badge type="apple" size=_badges_size label="iOS" %}
+    {% elsif platform == "android" %}
+    {% include kankoda/components/platform-badge type="android" size=_badges_size label="Android" %}
+    {% endif %}
+    {% endfor %}
+  </div>
+</div>

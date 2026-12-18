@@ -33,6 +33,11 @@
     {% include kankoda/components/platform-badge type="android" size="large" label="Android" %}
   </div>
 
+  <h3>Platform Badges</h3>
+  {% assign demo_platforms = "ios,android" | split: "," %}
+  {% include kankoda/components/platform-badges platforms=demo_platforms %}
+  {% include kankoda/components/platform-badges platforms=demo_platforms label="Available on" %}
+
   <h3>Tag</h3>
   <div>
     <span class="tag">Default</span>

@@ -12,3 +12,34 @@ img.platform-badge {
   box-shadow: var(--shadow-default);
   vertical-align: middle;
 }
+
+// A row of platform badges (`kankoda/components/platform-badges`), with an
+// optional label above it. The label and row are aligned like the content
+// around them, e.g. centered in a hero.
+.platform-badges {
+  display: grid;
+  justify-items: inherit;
+  gap: 0.6rem;
+}
+
+// Labelled badges get a top margin, which adds to the gap of the content
+// around them, to set them apart from what's above, e.g. the buttons in a
+// hero. It's on the wrapper, since a hero resets the margins of paragraphs.
+.platform-badges:has(> .platform-badges-label) {
+  margin-top: 1.25rem;
+}
+
+.platform-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// The label reuses the eyebrow style, but in the text color, so that it
+// doesn't compete with an eyebrow above the title.
+.platform-badges-label {
+  @extend %eyebrow;
+  color: inherit;
+  opacity: var(--opacity-secondary);
+}
